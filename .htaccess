@@ -1,0 +1,18 @@
+Options -Indexes
+
+# Only the public/ directory may be served. Everything else (application code,
+# config, storage, database dumps) is refused, so the document root can safely
+# be either the project root or public/ itself.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Relative target keeps this portable across install paths.
+    RewriteRule ^$ public/ [R=302,L]
+    RewriteRule !^public(?:/|$) - [F,L]
+</IfModule>
+
+# Apache 2.4 authorization. (Requires the module set already used by the rest
+# of the project; Apache 2.2 deployments should instead use
+# "Order deny,allow / Deny from all".)
+<FilesMatch "(?i)\.(sql|zip|log|md|env|ini|json|lock|sh|bak)$">
+    Require all denied
+</FilesMatch>
